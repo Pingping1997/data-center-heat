@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat & Capture Notes 🌿 — Jan 1, 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Nunito:wght@500;650;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #6b3144;
+    --muted: #a56b7e;
+    --line: #f6c9d8;
+    --rose: #e56b8c;
+    --rose-deep: #c4476c;
+    --blush: #ffe4ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: Nunito, "Segoe UI", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 6% 8%, #ffd0e2 0, transparent 26%),
+      radial-gradient(circle at 96% 0%, #ffe4c4 0, transparent 22%),
+      radial-gradient(circle at 88% 96%, #ffd6ea 0, transparent 28%),
+      #fff3f7;
+    color: var(--ink);
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  .pager { display: flex; gap: 8px; margin-bottom: 16px; }
+  .pager a {
+    text-decoration: none;
+    background: white;
+    color: var(--rose-deep);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .pager a.on { background: var(--rose); color: white; border-color: transparent; }
+  header {
+    text-align: left;
+    background: white;
+    border-radius: 28px;
+    padding: 28px 24px;
+    box-shadow: 0 14px 36px rgba(229, 107, 140, 0.14);
+    margin-bottom: 22px;
+    border: 1px solid #ffe0ea;
+    position: relative;
+    padding-right: 96px;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    width: 72px; height: 72px;
+    right: 18px; top: 16px;
+    background:
+      radial-gradient(circle at 50% 42%, #fff 0 8px, transparent 9px),
+      radial-gradient(circle at 50% 18%, #ffb3c9 0 14px, transparent 15px),
+      radial-gradient(circle at 78% 40%, #ff9eb8 0 14px, transparent 15px),
+      radial-gradient(circle at 68% 72%, #ffc2d4 0 14px, transparent 15px),
+      radial-gradient(circle at 32% 72%, #ff8eae 0 14px, transparent 15px),
+      radial-gradient(circle at 22% 40%, #ffd0e0 0 14px, transparent 15px);
+  }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    margin: 8px 0 8px;
+    font-size: 2.3rem;
+    color: var(--rose-deep);
+    letter-spacing: -0.03em;
+    max-width: 12ch;
+  }
+  .kicker {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--rose-deep);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 800;
+    font-size: 0.78rem;
+  }
+  .subtitle { color: var(--muted); font-size: 1rem; margin: 0; max-width: 36ch; }
+  .date {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--rose-deep);
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-top: 14px;
+    font-weight: 800;
+  }
+  .card {
+    background: #fffafb;
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 18px;
+    box-shadow: 0 10px 28px rgba(229, 107, 140, 0.1);
+    border: 1px solid #ffe0ea;
+  }
+  .card h2 { margin-top: 0; font-size: 1.35rem; color: var(--rose-deep); font-family: Fraunces, Georgia, serif; }
+  .card h3 { margin: 16px 0 8px; font-size: 1.05rem; color: var(--rose-deep); }
+  p { margin: 0 0 12px; }
+  ul, ol { padding-left: 20px; margin: 8px 0 16px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: #f0a0b6; }
+  a { color: var(--rose-deep); font-weight: 700; text-decoration: none; border-bottom: 1px dashed #f3b4c6; }
+  a:hover { border-bottom-style: solid; }
+  .pager a { border-bottom: none; }
+  .tag {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--rose-deep);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .source-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 640px) { .source-grid { grid-template-columns: 1fr 1fr; } }
+  .source-cat {
+    background: white;
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid #ffe0ea;
+  }
+  .source-cat h3 { margin-top: 0; color: var(--rose-deep); font-size: 1rem; }
+  .cute-footer { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 28px; padding: 16px; }
+  .highlight {
+    background: var(--blush);
+    border-left: 4px solid var(--rose);
+    padding: 12px 16px;
+    border-radius: 0 16px 16px 0;
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <nav class="pager">
+    <a href="index.html">Map</a>
+    <a class="on" href="notes.html">Notes</a>
+  </nav>
+  <header>
+    <span class="kicker">heat desk</span>
+    <h1>Heat & Capture Notes</h1>
+    <p class="subtitle">Your gentle daily filter for data-center heat, liquid cooling & carbon removal</p>
+    <div class="date">Edition 01 · January 1, 2027</div>
+  </header>
+
+  <div class="card">
+    <h2>🌸 Welcome</h2>
+    <p>Hi! This is the first little newsletter for our shared workflow. Focus is on <strong>broad awareness</strong> and <strong>accessible ideas for X posts</strong> about using data-center waste heat (especially for direct air capture) and related climate/water stories. Deep technical dives stay with you.</p>
+    <p>Today’s edition seeds the list with the three resources you’re already reading, plus a few high-signal related items.</p>
+  </div>
+
+  <div class="card">
+    <h2>📖 Your Current Reads (Plain-Language)</h2>
+
+    <h3>Carbon180 Whitepaper: Data Centers & Carbon Removal</h3>
+    <span class="tag">Policy / Systems</span><span class="tag">Dec 2026</span>
+    <p>Carbon180 maps how data centers and carbon removal (CDR) can share electricity, land, water, and infrastructure. One promising link is <strong>waste heat from data centers powering DAC regeneration</strong>. Most ideas are still early; the paper stresses coordinated planning so the two sectors don’t compete for the same clean power and water.</p>
+    <p><a href="https://carbon180.org/wp-content/uploads/2026/12/C180-Whitepaper-Data-Centers-Carbon-Removal.pdf" target="_blank">Read the whitepaper →</a></p>
+
+    <h3>Never Just a Building</h3>
+    <span class="tag">Impacts / Data</span><span class="tag">Nature Sustainability</span>
+    <p>A Harvard-led team tracked 403 big U.S. data centers. Together they use roughly as much electricity as a whole state and emit carbon on the order of a small country, with more than half the power still coming from fossil plants. The site lets you explore power sources, pollution plumes, and water impacts — useful context for public conversations about climate and water.</p>
+    <p><a href="https://neverjustabuilding.org/" target="_blank">Explore the site →</a></p>
+
+    <h3>NYU Zeolite “Thermal Battery” Cooling</h3>
+    <span class="tag">Novel Cooling</span><span class="tag">Electricity ↓</span>
+    <p>Researchers propose drying zeolite with industrial waste heat, then transporting the charged material to data centers where it adsorbs water vapor and cools servers without big chillers. Models suggest up to ~86 % less electricity for cooling (and >75 % overall). Water use rises a bit on-site but can fall at the industrial plant.</p>
+    <p><a href="https://engineering.nyu.edu/news/new-method-data-center-cooling-could-dramatically-decrease-electricity-use" target="_blank">NYU news →</a></p>
+  </div>
+
+  <div class="card">
+    <h2>✨ Related High-Signal Items</h2>
+    <div class="highlight">
+      <strong>Perspective:</strong> “Flipping the switch: carbon-negative and water-positive data centers through waste heat utilization” (Energy & Environmental Science). Argues DAC and thermal water purification are especially promising uses of data-center heat and introduces an Energy Use Efficiency metric that rewards heat reuse.
+    </div>
+    <ul>
+      <li><strong>arXiv:</strong> Recasting AI Data Centers as Engines for Carbon Removal — region-by-region U.S. analysis showing heat-pump + DAC integration can flip some places to net-negative and boost capture by ~40 %.</li>
+      <li><strong>Pilots:</strong> Microsoft’s DACinDC (waste heat → DAC); Meta exploring in-house DAC with data-center heat; atNorth + University of Southern Denmark feasibility study (~130 tCO₂/yr pilot potential in Denmark).</li>
+      <li><strong>Cooling side:</strong> Ferveret (MIT-origin) nuclear-inspired immersion cooling aiming for lower electricity and zero water.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📚 Initial Source List</h2>
+    <p>Organized starter set. We’ll grow and prune this together.</p>
+    <div class="source-grid">
+      <div class="source-cat">
+        <h3>📄 Papers & Reports</h3>
+        <ul>
+          <li>Carbon180 Whitepaper (Dec 2026)</li>
+          <li>Energy Environ. Sci. “Flipping the switch…” (2025)</li>
+          <li>arXiv: Recasting AI Data Centers… (2026)</li>
+          <li>NYU zeolite thermal battery work</li>
+          <li>Nature Sustainability data-center impacts (Never Just a Building)</li>
+          <li>ScienceDirect: In-depth DAC integration for zero-carbon/water DC</li>
+        </ul>
+      </div>
+      <div class="source-cat">
+        <h3>🏢 Companies & Pilots</h3>
+        <ul>
+          <li>Microsoft (DACinDC)</li>
+          <li>Meta (in-house DAC exploration)</li>
+          <li>280 Earth (Alphabet-related)</li>
+          <li>atNorth + SDU (Denmark)</li>
+          <li>NEG8 Carbon (solid-sorbent, heat reuse)</li>
+          <li>Ferveret (immersion cooling)</li>
+          <li>Danfoss, Alfa Laval, Vertiv (heat-transfer hardware)</li>
+        </ul>
+      </div>
+      <div class="source-cat">
+        <h3>🎓 Research Groups</h3>
+        <ul>
+          <li>NYU Tandon (Mallapragada, Kots et al.)</li>
+          <li>University of Southern Denmark (Wenzel, Nami)</li>
+          <li>Harvard team (Dominici, Guidi — Never Just a Building)</li>
+          <li>City University of Hong Kong (Fang et al. arXiv)</li>
+          <li>MIT nuclear-engineering cooling group (Ferveret origins)</li>
+        </ul>
+      </div>
+      <div class="source-cat">
+        <h3>🌐 Sites & News</h3>
+        <ul>
+          <li>carbon180.org</li>
+          <li>neverjustabuilding.org</li>
+          <li>datacenterdynamics.com (DCD)</li>
+          <li>Kleinman Center for Energy Policy</li>
+          <li>engineering.nyu.edu news</li>
+        </ul>
+      </div>
+    </div>
+    <p style="margin-top:16px;"><em>X accounts to watch (starter): @carbon_180, @neverjustabuild, plus researchers/companies as we identify them. We’ll add more as we go.</em></p>
+  </div>
+
+  <div class="card">
+    <h2>💬 X Post Seed Idea</h2>
+    <p><strong>Possible hook:</strong> “What if the heat your AI training run throws away could help suck CO₂ out of the air — and maybe use less water too?”</p>
+    <p>Simple figure concept: side-by-side of “today’s waste heat → cooling towers” vs. “waste heat → DAC + lower water use,” with a cute thermometer or leaf icon.</p>
+    <p>We can refine text and generate figures together whenever you’re ready.</p>
+  </div>
+
+  <div class="cute-footer">
+    Made with care for your workflow · Soft colors, high signal, low noise 🌸<br>
+    Reply with what to add, cut, or turn into an X post.
+  </div>
+</div>
+</body>
+</html>
