@@ -3,216 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Heat & Capture — Edition 01, 1 January 2027</title>
+<title>Heat &amp; Capture — Edition 01, 1 January 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Nunito:wght@500;650;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@400;700&family=Yuji+Boku&display=swap" rel="stylesheet">
 <style>
   :root {
-    --ink: #6b3144;
-    --muted: #a56b7e;
-    --line: #f6c9d8;
-    --rose: #e56b8c;
-    --rose-deep: #c4476c;
-    --blush: #ffe4ee;
-    --paper: #fffafb;
+    color-scheme: light;
+    --ink: #4d2233;
+    --soft: #85475d;
+    --deep: #b52f5b;
+    --rose: #ec7396;
+    --pink: #f8acc0;
+    --blush: #fddbe3;
+    --peach: #ffd2b8;
+    --paper: #fff7f5;
+    --brush: "Yuji Boku", "Gowun Batang", Georgia, serif;
+    --hand: Gaegu, "Comic Sans MS", cursive;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; min-width: 0; }
   body {
     margin: 0;
-    font-family: Nunito, "Segoe UI", system-ui, sans-serif;
-    color: var(--ink);
-    line-height: 1.6;
-    background:
-      radial-gradient(circle at 8% 6%, #ffd0e2 0, transparent 28%),
-      radial-gradient(circle at 96% 0%, #ffe4c4 0, transparent 22%),
-      radial-gradient(circle at 90% 100%, #ffd6ea 0, transparent 26%),
-      #fff3f7;
-  }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 22px 16px 64px; }
-  .pager { display: flex; gap: 8px; margin-bottom: 14px; }
-  .pager a {
-    text-decoration: none;
-    background: white;
-    color: var(--rose-deep);
-    border: 1.5px solid var(--line);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-weight: 800;
-    font-size: 0.85rem;
-  }
-  .pager a.on { background: var(--rose); color: white; border-color: transparent; }
-
-  .issue {
     background: var(--paper);
-    border: 1px solid #ffe0ea;
-    border-radius: 28px;
-    box-shadow: 0 16px 40px rgba(229, 107, 140, 0.12);
-    overflow: hidden;
-  }
-  .mast {
-    position: relative;
-    padding: 28px 28px 22px;
-    background:
-      linear-gradient(180deg, #fff 0%, #fff7fa 100%);
-    border-bottom: 1px dashed #f6c9d8;
-  }
-  .mast-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
-  .brand {
-    display: inline-block;
-    background: var(--blush);
-    color: var(--rose-deep);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-weight: 800;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    text-transform: lowercase;
-  }
-  .flower {
-    width: 64px; height: 64px; flex: none;
-    background:
-      radial-gradient(circle at 50% 46%, #fff 0 7px, transparent 8px),
-      radial-gradient(circle at 50% 16%, #ffb3c9 0 13px, transparent 14px),
-      radial-gradient(circle at 82% 42%, #ff9eb8 0 13px, transparent 14px),
-      radial-gradient(circle at 70% 76%, #ffc2d4 0 13px, transparent 14px),
-      radial-gradient(circle at 30% 76%, #ff8eae 0 13px, transparent 14px),
-      radial-gradient(circle at 18% 42%, #ffd0e0 0 13px, transparent 14px);
-  }
-  h1 {
-    font-family: Fraunces, Georgia, serif;
-    font-weight: 680;
-    font-size: clamp(2rem, 8vw, 2.6rem);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
-    color: var(--rose-deep);
-    margin: 14px 0 8px;
-  }
-  .dek { margin: 0; max-width: 38ch; color: var(--muted); font-size: 1.05rem; }
-  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .pill {
-    background: white;
-    border: 1.5px solid var(--line);
-    color: var(--rose-deep);
-    border-radius: 999px;
-    padding: 4px 12px;
-    font-size: 0.78rem;
-    font-weight: 800;
-  }
-
-  .body { padding: 8px 28px 28px; }
-  .lede {
-    margin: 18px 0 8px;
-    padding: 16px 18px;
-    background: var(--blush);
-    border-radius: 18px;
-  }
-  .lede p { margin: 0; }
-  .lede strong { color: var(--rose-deep); }
-
-  .toc { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 16px 0 6px; }
-  @media (min-width: 640px) { .toc { grid-template-columns: 1fr 1fr 1fr; } }
-  .toc a {
-    display: block;
-    text-decoration: none;
-    border: 1px solid #ffe0ea;
-    background: white;
-    border-radius: 16px;
-    padding: 10px 12px;
     color: var(--ink);
-    border-bottom: 1px solid #ffe0ea;
+    font: 1rem/1.65 "Gowun Batang", Georgia, serif;
+    overflow-x: clip;
   }
-  .toc a:hover { border-color: #f3b4c6; }
-  .toc .n {
-    display: block;
-    font-family: Fraunces, Georgia, serif;
-    color: var(--rose);
-    font-size: 0.95rem;
-  }
-  .toc .t { font-weight: 800; font-size: 0.86rem; }
+  .defs { position: absolute; width: 0; height: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 18px clamp(18px, 4vw, 40px) 56px; }
+  p { margin: 0 0 12px; }
+  a { color: var(--deep); font-weight: 700; text-decoration: underline wavy var(--pink) 1.5px; text-underline-offset: 5px; }
+  a:hover { text-decoration-color: var(--deep); }
+  a:focus-visible { outline: 3px solid var(--rose); outline-offset: 4px; border-radius: 4px; }
 
-  h2 {
-    font-family: Fraunces, Georgia, serif;
-    font-size: 1.45rem;
-    color: var(--rose-deep);
-    margin: 26px 0 10px;
+  /* Art helpers: .line is the pencil, .dry the dry brush, .wash the watercolour */
+  .line { fill: none; stroke: var(--deep); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; filter: url(#pencil); }
+  .dry { fill: none; stroke: var(--pink); stroke-linecap: round; stroke-linejoin: round; filter: url(#dry); }
+  .wash { fill: var(--pink); filter: url(#wash); }
+  svg text { font-family: var(--hand); font-weight: 700; fill: var(--deep); }
+
+  /* Hand-drawn rules */
+  .mast::after, .front::after, .reads::after, .read + .read::before, .out li::before, .colophon::before {
+    content: ""; position: absolute; filter: url(#pencil); pointer-events: none;
   }
-  .read {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    padding: 16px 0;
-    border-top: 1px solid #ffe0ea;
+
+  .pager { display: flex; justify-content: center; gap: 8px 26px; font: 700 1.25rem/1 var(--hand); }
+  .pager a { padding: 12px 8px; text-decoration: none; }
+  .pager a:hover { text-decoration: underline wavy var(--pink) 2px; }
+  .pager a.on { position: relative; isolation: isolate; color: var(--ink); }
+  .pager a.on::before { content: ""; position: absolute; z-index: -1; inset: 20% -10px 14%; background: var(--pink); border-radius: 40% 60% 50% 45%; filter: url(#dry); }
+
+  .mast { position: relative; text-align: center; padding: 6px 0 24px; }
+  .mast::after { left: 0; right: 0; bottom: 0; height: 9px; border-top: 4px solid var(--deep); border-bottom: 1.5px solid var(--deep); }
+  .title { position: relative; isolation: isolate; }
+  .title > svg { position: absolute; z-index: -1; left: 50%; top: 50%; width: min(104%, 900px); height: 92%; transform: translate(-50%, -37%); }
+  .brand { font: 700 1.3rem/1 var(--hand); color: var(--deep); }
+  h1 {
+    font: 400 clamp(2.7rem, 10.6vw, 7rem)/1.05 var(--brush);
+    letter-spacing: -.03em;
+    color: var(--deep);
+    margin: 0;
+    padding: .12em 0 .2em;
   }
+  .dek { max-width: 52ch; margin: 10px auto 14px; font-size: 1.1rem; text-wrap: balance; }
+  .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 30px; font: 700 1.2rem/1.35 var(--hand); color: var(--soft); }
+
+  .front { position: relative; display: grid; gap: 26px clamp(28px, 4vw, 48px); padding: 30px 0 34px; }
+  .front::after { left: 0; right: 0; bottom: 0; border-top: 2px solid var(--deep); }
+  .picture { margin: 0; }
+  .lede p { font-size: 1.18rem; line-height: 1.6; margin: 0; }
+  .lede p::first-letter { float: left; font: 700 4.3rem/.8 "Gowun Batang", Georgia, serif; color: var(--deep); padding: 7px 10px 0 0; }
+  .toc { margin-top: 20px; }
+  .toc a { display: flex; align-items: baseline; gap: 12px; padding: 9px 0; text-decoration: none; border-bottom: 2px dotted var(--pink); line-height: 1.35; }
+  .toc a:hover .t { text-decoration: underline wavy var(--rose) 1.5px; text-underline-offset: 5px; }
+  .toc .n { font: 700 1.5rem/1 var(--hand); color: var(--deep); }
+  .legend { margin: 18px 0 0; font: 700 1.1rem/1.4 var(--hand); color: var(--soft); }
+
+  h2 { font: 400 clamp(1.8rem, 4.5vw, 2.5rem)/1.15 var(--brush); color: var(--deep); margin: 0 0 18px; }
+  h2 span { background: linear-gradient(transparent 62%, var(--blush) 62% 94%, transparent 94%); padding: 0 .25em 0 .1em; }
+
+  .reads { position: relative; padding: 32px 0 34px; }
+  .reads::after { left: 0; right: 0; bottom: 0; height: 9px; border-top: 1.5px solid var(--deep); border-bottom: 4px solid var(--deep); }
+  .columns { display: grid; gap: 52px; }
+  .read { position: relative; scroll-margin-top: 20px; }
+  .read + .read::before { left: 0; right: 0; top: -26px; border-top: 2px dashed var(--pink); }
+  .art { position: relative; max-width: 340px; margin: 0 auto 12px; }
   .num {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: var(--blush);
-    color: var(--rose-deep);
-    font-family: Fraunces, Georgia, serif;
-    font-weight: 680;
-    display: grid;
-    place-items: center;
-    margin-top: 2px;
+    position: absolute; left: 0; top: 0; isolation: isolate;
+    width: 58px; height: 54px; display: grid; place-items: center;
+    font: 700 1.9rem/1 var(--hand); color: var(--ink);
   }
-  .read h3 { margin: 0 0 6px; font-size: 1.08rem; color: var(--rose-deep); }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .num::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--peach); border-radius: 54% 46% 48% 52% / 46% 55% 45% 54%; filter: url(#wash); }
+  .read h3 { font: 700 1.4rem/1.3 "Gowun Batang", Georgia, serif; color: var(--deep); margin: 6px 0 10px; text-wrap: balance; }
+  .read p:last-child { margin: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .chip {
-    font-size: 0.72rem;
-    font-weight: 800;
-    border-radius: 999px;
-    padding: 3px 9px;
-    background: white;
-    border: 1px solid var(--line);
-    color: var(--rose-deep);
-    vertical-align: 1px;
-    margin-right: 4px;
+    font: 700 1.02rem/1.2 var(--hand); color: var(--deep);
+    padding: 2px 10px; border: 1.5px solid var(--pink);
+    border-radius: 14px 9px 16px 8px / 9px 15px 8px 14px;
   }
-  .chip.a { background: #ffe4ee; }
-  .chip.c { background: #fff0e4; color: #a85a3a; border-color: #ffd7c2; }
-  .chip.d { background: #f7f0f3; color: #8d6a76; border-color: #eadde2; }
-  p { margin: 0 0 10px; }
-  .why {
-    margin: 0 0 8px;
-    color: var(--muted);
-    font-size: 0.95rem;
-  }
-  a { color: var(--rose-deep); font-weight: 800; text-decoration: none; border-bottom: 1px dashed #f3b4c6; }
-  a:hover { border-bottom-style: solid; }
-  .pager a, .toc a { font-weight: 800; }
+  .chip.a { background: var(--blush); }
+  .chip.c { background: #ffeadd; color: #96452a; border-color: #f5b899; }
+  .chip.d { background: #f3e8ec; color: #75515f; border-color: #d5bdc6; }
+  .why { color: var(--soft); font: 700 1.2rem/1.35 var(--hand); }
 
-  .also { margin: 0; padding: 0; list-style: none; }
-  .also li {
-    padding: 10px 0;
-    border-top: 1px solid #ffe0ea;
+  .inside { display: grid; gap: 40px clamp(32px, 5vw, 60px); padding: 34px 0 44px; }
+  .inside ul { margin: 0; padding: 0; list-style: none; }
+  .also li { padding: 0 0 14px; margin-bottom: 14px; border-bottom: 2px dotted var(--pink); }
+  .also li:last-child { border: 0; margin: 0; padding: 0; }
+  .also .chip { margin-right: 6px; }
+  .out li { position: relative; padding: 0 0 12px 32px; }
+  .out li::before { left: 2px; top: .8em; width: 17px; border-top: 4px solid var(--rose); transform: rotate(-9deg); }
+
+  .post { position: relative; isolation: isolate; padding: clamp(34px, 6vw, 58px) clamp(24px, 7vw, 84px); }
+  .post::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--blush); border-radius: 26px 44px 30px 50px / 40px 26px 48px 30px; filter: url(#wash); }
+  .post h2 { margin-bottom: 14px; }
+  .post p { font-size: clamp(1.2rem, 2.6vw, 1.5rem); line-height: 1.6; max-width: 44em; }
+  .post .note { font: 700 1.2rem/1.4 var(--hand); color: var(--soft); margin: 0; }
+  .post svg { position: absolute; width: clamp(64px, 11vw, 112px); right: clamp(8px, 3vw, 34px); top: -28px; transform: rotate(7deg); }
+
+  .colophon { position: relative; margin-top: 44px; padding-top: 22px; text-align: center; color: var(--soft); text-wrap: balance; }
+  .colophon::before { left: 30%; right: 30%; top: 0; border-top: 3px solid var(--rose); }
+
+  @media (min-width: 600px) and (max-width: 959px) {
+    .read { display: grid; grid-template-columns: 210px 1fr; gap: 28px; align-items: start; }
+    .art { margin: 0; }
   }
-  .post {
-    margin-top: 8px;
-    background: white;
-    border-radius: 22px;
-    padding: 18px 18px 14px;
-    border: 1.5px solid var(--line);
-    box-shadow: 0 8px 0 var(--blush);
+  @media (min-width: 860px) {
+    .front { grid-template-columns: 1.45fr 1fr; align-items: center; }
+    .inside { grid-template-columns: 1.3fr 1fr; }
   }
-  .post p { font-family: Fraunces, Georgia, serif; font-size: 1.2rem; line-height: 1.45; color: var(--rose-deep); margin: 0 0 8px; }
-  .post .note { font-family: Nunito, sans-serif; font-size: 0.88rem; color: var(--muted); margin: 0; }
-  .out { margin: 0; padding-left: 18px; }
-  .out li { margin: 0 0 6px; }
-  .out li::marker { color: #f0a0b6; }
-  footer.colophon {
-    margin-top: 22px;
-    padding-top: 14px;
-    border-top: 1px dashed #f6c9d8;
-    color: var(--muted);
-    font-size: 0.9rem;
+  @media (min-width: 960px) {
+    .columns { grid-template-columns: repeat(3, 1fr); gap: 56px; }
+    .read + .read::before { left: -28px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px solid var(--pink); }
   }
-  @media (max-width: 520px) {
-    .mast, .body { padding-left: 16px; padding-right: 16px; }
-    .mast { padding-top: 22px; }
-  }
-  .legend { font-size: 0.82rem; color: var(--muted); margin: 4px 0 0; }
 </style>
 </head>
 <body>
+<!-- Paint box: filters that make plain shapes look drawn by hand -->
+<svg class="defs" aria-hidden="true">
+  <filter id="pencil" filterUnits="userSpaceOnUse" x="-20" y="-20" width="1400" height="2400">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="dry" x="-20%" y="-120%" width="140%" height="340%">
+    <feTurbulence type="fractalNoise" baseFrequency=".007 .16" numOctaves="3" seed="8" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 5 0 0 -1.45" result="streak"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feComposite in="d" in2="streak" operator="in"/>
+  </filter>
+  <filter id="wash" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="11" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1.7 0 0 .02" result="pool"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feComposite in="d" in2="pool" operator="in"/>
+  </filter>
+  <symbol id="blossom" viewBox="-50 -50 100 100" overflow="visible">
+    <g class="wash"><ellipse cy="-25" rx="17" ry="22"/><ellipse cy="-25" rx="17" ry="22" transform="rotate(72)"/><ellipse cy="-25" rx="17" ry="22" transform="rotate(144)"/><ellipse cy="-25" rx="17" ry="22" transform="rotate(216)"/><ellipse cy="-25" rx="17" ry="22" transform="rotate(288)"/></g>
+    <circle r="9" fill="#fff7f5"/>
+    <path class="line" stroke-width="3" d="M-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M0-14v-9M13-5l9-3M8 11l5 8M-8 11l-5 8M-13-5l-9-3"/>
+  </symbol>
+</svg>
 <div class="wrap">
   <nav class="pager">
     <a href="index.html">Map</a>
@@ -222,37 +174,73 @@
 
   <article class="issue">
     <header class="mast">
-      <div class="mast-row">
-        <div>
-          <span class="brand">heat desk</span>
-          <h1>Heat & Capture</h1>
-          <p class="dek">Edition 01. Three reads that set the desk, then one post, then what stayed out.</p>
-        </div>
-        <div class="flower" aria-hidden="true"></div>
+      <div class="title">
+        <svg viewBox="0 0 900 190" preserveAspectRatio="none" aria-hidden="true"><path class="dry" style="stroke:#fbcbd7" stroke-width="88" d="M60 78C260 50 560 66 838 58M100 128C330 108 600 134 800 120"/></svg>
+        <span class="brand">heat desk</span>
+        <h1>Heat &amp; Capture</h1>
       </div>
+      <p class="dek">Edition 01. Three reads that set the desk, then one post, then what stayed out.</p>
       <div class="meta">
-        <span class="pill">1 January 2027</span>
-        <span class="pill">First pass</span>
-        <span class="pill">No measured DAC plant in this edition</span>
+        <span>1 January 2027</span>
+        <span>First pass</span>
+        <span>No measured DAC plant in this edition</span>
       </div>
     </header>
 
-    <div class="body">
+    <section class="front">
+      <figure class="picture">
+      <svg viewBox="0 0 720 540" role="img" aria-label="Painting of a sleepy data center. Its heat drifts out of a cooling tower as big pink clouds, while a dotted line wonders about a small carbon removal unit.">
+        <circle class="wash" style="fill:var(--peach)" cx="566" cy="128" r="84"/>
+        <path class="dry" stroke-width="62" d="M420 232C392 176 452 150 420 112S300 84 250 118S120 156 62 112"/>
+        <path class="dry" style="stroke:var(--rose)" stroke-width="30" d="M428 214C446 160 404 148 372 150S290 190 226 172"/>
+        <path class="dry" style="stroke:#fbcbd7" stroke-width="46" d="M436 214C470 150 520 176 552 138S640 92 676 112"/>
+        <path class="line" d="M404 206c-22-36 20-58-8-92c-22-26-66-8-58 16s40 12 30-6M446 204c-4-40 42-34 46-70c2-24-34-28-34-6s26 18 28 4M214 92c-26-26-66-8-58 18s42 10 30-8"/>
+        <path class="dry" style="stroke:#fbcbd7" stroke-width="58" d="M30 462C220 446 470 472 692 452"/>
+        <path class="wash" style="fill:#fff" d="M62 262h250v186H62z"/>
+        <path class="wash" d="M62 262h250v34H62zM262 296h50v152h-50z"/>
+        <path class="wash" style="fill:var(--rose)" d="M352 448c34-70 38-150 26-226h102c-12 76-8 156 26 226z"/>
+        <path class="wash" style="fill:var(--blush)" d="M378 448c30-76 32-150 22-222h28c0 80-4 150-16 222z"/>
+        <g class="line">
+          <path d="M62 262h250v186H62zM62 296h250M82 262v-20h46v20M150 262v-28h60v28M312 408h48"/>
+          <path d="M82 312h62"/><circle cx="162" cy="312" r="3"/><path d="M82 334h62"/><circle cx="162" cy="334" r="3"/><path d="M170 312h62"/><circle cx="250" cy="312" r="3"/><path d="M170 334h62"/><circle cx="250" cy="334" r="3"/>
+          <path d="M134 378q11 11 22 0M218 378q11 11 22 0M176 394q11 10 22 0"/>
+          <path d="M352 448c34-70 38-150 26-226h102c-12 76-8 156 26 226zM378 222q51 18 102 0M366 410q62 16 126 0"/>
+          <path d="M576 366h84v82h-84zM618 384a22 22 0 1 0 .1 0M618 406v-20M618 406l17 11M618 406l-17 11M588 448v8M648 448v8"/>
+          <path stroke-dasharray="2 13" d="M506 410C530 380 540 428 568 406"/>
+          <path d="M20 460C200 450 480 466 700 454"/>
+        </g>
+        <ellipse class="wash" cx="118" cy="392" rx="15" ry="9"/><ellipse class="wash" cx="256" cy="392" rx="15" ry="9"/>
+        <use href="#blossom" x="18" y="420" width="46" height="46"/><use href="#blossom" x="674" y="414" width="44" height="44"/><use href="#blossom" x="524" y="436" width="34" height="34"/>
+        <g font-size="31" text-anchor="middle"><text x="187" y="506">data center</text><text x="429" y="506">cooling tower</text><text x="622" y="506">carbon</text><text x="622" y="533">removal?</text></g>
+      </svg>
+      </figure>
+      <div>
       <div class="lede">
         <p>Data-center heat is real, and most of it is still thrown away as cooling. This edition only keeps three pieces: who might share that heat with carbon removal, what operating campuses already cost in power and water, and one cooling idea that tries to spend less electricity.</p>
       </div>
-      <p class="legend">Grades, same as the map. <strong style="color:var(--rose-deep)">A</strong> operating or measured · <strong style="color:#a85a3a">C</strong> paper or model · <strong style="color:#8d6a76">D</strong> announcement only.</p>
-
       <nav class="toc" aria-label="In this edition">
         <a href="#c180"><span class="n">01</span><span class="t">Carbon180, shared infrastructure</span></a>
         <a href="#njab"><span class="n">02</span><span class="t">403 campuses, power and water</span></a>
         <a href="#nyu"><span class="n">03</span><span class="t">Zeolite cooling, a model</span></a>
       </nav>
+      <p class="legend">Grades, same as the map. <strong style="color:var(--deep)">A</strong> operating or measured · <strong style="color:#96452a">C</strong> paper or model · <strong style="color:#75515f">D</strong> announcement only.</p>
+      </div>
+    </section>
 
-      <h2>The three reads</h2>
-
+    <section class="reads">
+      <h2><span>The three reads</span></h2>
+      <div class="columns">
       <article class="read" id="c180">
-        <div class="num">01</div>
+        <div class="art">
+          <svg viewBox="0 0 320 210" aria-hidden="true">
+            <path class="dry" style="stroke:#fbcbd7" stroke-width="44" d="M34 168C120 156 210 176 292 162"/>
+            <path class="wash" d="M44 84h86v82H44zM204 66h72v100h-72z"/>
+            <path class="wash" style="fill:var(--peach)" d="M130 116h74v22h-74z"/>
+            <g class="line"><path d="M44 84h86v82H44zM58 104h40M58 120h40M112 104v1M112 120v1M204 166V66h72v100zM130 116h74M130 138h74M150 108v38M184 108v38M240 84a20 20 0 1 0 .1 0M240 104V86M240 104l15 10M240 104l-15 10M24 168C110 160 220 174 300 164"/>
+            <path d="M172 36l-16 26h20l-12 26M108 34c-16 22-16 32 0 34c16-2 16-12 0-34"/></g>
+          </svg>
+          <div class="num">01</div>
+        </div>
         <div>
           <div class="chips">
             <span class="chip">Cross-cutting · policy</span>
@@ -267,7 +255,13 @@
       </article>
 
       <article class="read" id="njab">
-        <div class="num">02</div>
+        <div class="art">
+          <svg viewBox="0 0 320 210" aria-hidden="true">
+            <path class="dry" style="stroke:#fbcbd7" stroke-width="58" d="M44 92C130 74 220 100 290 84M30 158C130 144 210 168 296 150"/>
+            <path class="wash" style="fill:var(--pink)" d="M84 44h56v32h-56z"/><path class="line" d="M84 44h56v32h-56zM92 55h34M92 65h34M132 55v1M93 44v-9h14v9"/><path class="wash" style="fill:var(--peach)" d="M166 34h62v32h-62z"/><path class="line" d="M166 34h62v32h-62zM174 45h40M174 55h40M220 45v1M175 34v-9h14v9"/><path class="wash" style="fill:var(--pink)" d="M250 54h50v32h-50z"/><path class="line" d="M250 54h50v32h-50zM258 65h28M258 75h28M292 65v1M259 54v-9h14v9"/><path class="wash" style="fill:var(--peach)" d="M40 100h60v32h-60z"/><path class="line" d="M40 100h60v32h-60zM48 111h38M48 121h38M92 111v1M49 100v-9h14v9"/><path class="wash" style="fill:var(--rose)" d="M122 98h54v32h-54z"/><path class="line" d="M122 98h54v32h-54zM130 109h32M130 119h32M168 109v1M131 98v-9h14v9"/><path class="wash" style="fill:var(--pink)" d="M200 104h64v32h-64z"/><path class="line" d="M200 104h64v32h-64zM208 115h42M208 125h42M256 115v1M209 104v-9h14v9"/><path class="wash" style="fill:var(--pink)" d="M76 156h58v32h-58z"/><path class="line" d="M76 156h58v32h-58zM84 167h36M84 177h36M126 167v1M85 156v-9h14v9"/><path class="wash" style="fill:var(--peach)" d="M160 160h56v32h-56z"/><path class="line" d="M160 160h56v32h-56zM168 171h34M168 181h34M208 171v1M169 160v-9h14v9"/><path class="wash" style="fill:var(--rose)" d="M240 160h54v32h-54z"/><path class="line" d="M240 160h54v32h-54zM248 171h32M248 181h32M286 171v1M249 160v-9h14v9"/>
+          </svg>
+          <div class="num">02</div>
+        </div>
         <div>
           <div class="chips">
             <span class="chip">Projects</span>
@@ -282,10 +276,17 @@
       </article>
 
       <article class="read" id="nyu">
-        <div class="num">03</div>
+        <div class="art">
+          <svg viewBox="0 0 320 210" aria-hidden="true">
+            <path class="dry" style="stroke:#fbcbd7" stroke-width="60" d="M40 120C130 96 220 132 290 104"/>
+            <path class="wash" style="fill:var(--pink)" d="M132 30l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M132 30l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="132" cy="62" r="9"/><path class="wash" style="fill:var(--peach)" d="M188 30l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M188 30l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="188" cy="62" r="9"/><path class="wash" style="fill:var(--peach)" d="M104 78l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M104 78l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="104" cy="110" r="9"/><path class="wash" style="fill:var(--rose)" d="M160 78l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M160 78l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="160" cy="110" r="9"/><path class="wash" style="fill:var(--pink)" d="M216 78l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M216 78l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="216" cy="110" r="9"/><path class="wash" style="fill:var(--pink)" d="M132 126l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M132 126l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="132" cy="158" r="9"/><path class="wash" style="fill:var(--peach)" d="M188 126l28 16v32l-28 16l-28-16v-32z"/><path class="line" d="M188 126l28 16v32l-28 16l-28-16v-32z"/><circle class="line" cx="188" cy="158" r="9"/><path class="wash" style="fill:var(--blush)" d="M276 42c-15 20-15 32 0 34c15-2 15-14 0-34"/><path class="line" d="M276 42c-15 20-15 32 0 34c15-2 15-14 0-34"/><path class="wash" style="fill:var(--blush)" d="M296 104c-15 20-15 32 0 34c15-2 15-14 0-34"/><path class="line" d="M296 104c-15 20-15 32 0 34c15-2 15-14 0-34"/><path class="wash" style="fill:var(--blush)" d="M44 140c-15 20-15 32 0 34c15-2 15-14 0-34"/><path class="line" d="M44 140c-15 20-15 32 0 34c15-2 15-14 0-34"/>
+            <path class="line" d="M258 74l-16 10M274 122h-20M62 148l16-8"/>
+          </svg>
+          <div class="num">03</div>
+        </div>
         <div>
           <div class="chips">
-            <span class="chip">Power & cooling</span>
+            <span class="chip">Power &amp; cooling</span>
             <span class="chip c">C · model</span>
           </div>
           <h3>NYU zeolite “thermal battery”</h3>
@@ -294,32 +295,39 @@
           <p><a href="https://engineering.nyu.edu/news/new-method-data-center-cooling-could-dramatically-decrease-electricity-use">NYU news</a></p>
         </div>
       </article>
+      </div>
+    </section>
 
-      <h2>Also noted, not opened</h2>
+    <div class="inside">
+      <section>
+      <h2><span>Also noted, not opened</span></h2>
       <ul class="also">
-        <li><span class="chip c">C</span> Energy & Environmental Science, “Flipping the switch.” Argues DAC and thermal water treatment can run all year on this heat, and proposes a metric that counts reused heat.</li>
+        <li><span class="chip c">C</span> Energy &amp; Environmental Science, “Flipping the switch.” Argues DAC and thermal water treatment can run all year on this heat, and proposes a metric that counts reused heat.</li>
         <li><span class="chip c">C</span> arXiv, recasting AI data centers as carbon-removal engines. A U.S. regional model of heat pumps plus DAC. A model, not a site.</li>
         <li><span class="chip d">D</span> Named pilots still at announcement: Microsoft DACinDC, Meta looking at in-house DAC, atNorth with the University of Southern Denmark. They stay here until a measured tonne or a temperature shows up.</li>
       </ul>
-
-      <h2>A post you could send</h2>
-      <div class="post">
-        <p>What if the heat from a training run did not have to vanish in a cooling tower? One group maps that heat onto carbon removal. Another counts what operating U.S. campuses already use. Neither is a plant you can visit. That is the honest version.</p>
-        <p class="note">Draft, not a claim. No figure yet. Next time we can draw “cooling tower” beside “heat with a named buyer.”</p>
-      </div>
-
-      <h2>Left out on purpose</h2>
+      </section>
+      <section>
+      <h2><span>Left out on purpose</span></h2>
       <ul class="out">
         <li>Power-demand notes, including Goldman Sachs. Scale without a temperature is a different folder. It is on the map, not in this letter.</li>
         <li>A live heat contract (Stockholm, Espoo, Odense). Those are the next reads, and only with a buyer or a temperature.</li>
         <li>Vendor cooling pages with no site and no return temperature.</li>
         <li>Any megawatt that is only a press release.</li>
       </ul>
+      </section>
+    </div>
 
-      <footer class="colophon">
+    <section class="post">
+      <svg viewBox="0 0 120 90" aria-hidden="true"><path class="wash" style="fill:#fff" d="M8 14h104v66H8z"/><path class="line" d="M8 14h104v66H8zM8 14l52 38l52-38M8 80l38-38M112 80L74 42"/><path class="wash" style="fill:var(--rose)" d="M60 64c-22-16-12-30 0-20c12-10 22 4 0 20"/></svg>
+      <h2>A post you could send</h2>
+      <p>What if the heat from a training run did not have to vanish in a cooling tower? One group maps that heat onto carbon removal. Another counts what operating U.S. campuses already use. Neither is a plant you can visit. That is the honest version.</p>
+        <p class="note">Draft, not a claim. No figure yet. Next time we can draw “cooling tower” beside “heat with a named buyer.”</p>
+    </section>
+
+    <footer class="colophon">
         The working list is <a href="sources/source-list.md">sources/source-list.md</a>. The four streams are on <a href="index.html">the map</a>. Next edition only if something passes the filter.
       </footer>
-    </div>
   </article>
 </div>
 </body>
