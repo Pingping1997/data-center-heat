@@ -4,12 +4,6 @@ Open notes on data-center waste heat, cooling, power demand, and carbon dioxide 
 
 Reliable public numbers are the starting point. This repository keeps the tracking map, the source list, and the newsletter in one place, and it stays public.
 
-Maintained by [Pingping Wang](https://github.com/Pingping1997), PhD candidate at TU Wien (process systems engineering, CCS/CCU, carbon dioxide removal).
-
-Sister notebook, for capture, transport, storage, and use: [Data-Sources-of-CCUS-Carbon-Capture-Storage-Utilization--Research](https://github.com/Pingping1997/Data-Sources-of-CCUS-Carbon-Capture-Storage-Utilization--Research).
-
-Questions and additions are welcome: [pingping.wang@tuwien.ac.at](mailto:pingping.wang@tuwien.ac.at) · [LinkedIn](https://www.linkedin.com/in/pingping-wang-b91732161/).
-
 ## What question this answers
 
 How much waste heat from data centers is actually there, at what temperature, and who is already using it. Direct air capture is one possible year-round use. District heat is what mostly works today.
