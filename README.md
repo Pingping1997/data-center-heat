@@ -16,6 +16,7 @@ How much waste heat from data centers is actually there, at what temperature, an
 | Newsletter | [notes.html](notes.html) | Latest edition, written to be readable |
 | Archive | [newsletter/](newsletter/) | Older editions, dated |
 | Sources | [sources/source-list.md](sources/source-list.md) | The working list behind both pages |
+| Picture desk | [picture-desk.html](picture-desk.html) | Styles for explaining a hard thing in pictures. Not the numbers |
 
 After GitHub Pages is turned on (Settings, Pages, branch `main`, folder `/`), the map is at [https://pingping1997.github.io/data-center-heat/](https://pingping1997.github.io/data-center-heat/).
 
