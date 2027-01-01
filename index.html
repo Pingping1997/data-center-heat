@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data center & waste heat — tracking architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Nunito:wght@500;650;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #6b3144;
+    --muted: #a56b7e;
+    --line: #f6c9d8;
+    --paper: #fff3f7;
+    --rose: #e56b8c;
+    --rose-deep: #c4476c;
+    --blush: #ffe4ee;
+    --card: #fffafb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Nunito, "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    background:
+      radial-gradient(circle at 6% 8%, #ffd0e2 0, transparent 26%),
+      radial-gradient(circle at 96% 0%, #ffe4c4 0, transparent 22%),
+      radial-gradient(circle at 88% 96%, #ffd6ea 0, transparent 28%),
+      var(--paper);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 72px; }
+  .pager { display: flex; gap: 8px; margin-bottom: 16px; }
+  .pager a {
+    text-decoration: none;
+    background: white;
+    color: var(--rose-deep);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 800;
+    font-size: 0.85rem;
+  }
+  .pager a.on { background: var(--rose); color: white; border-color: transparent; }
+  header {
+    background: white;
+    border-radius: 28px;
+    padding: 28px 26px 24px;
+    box-shadow: 0 14px 36px rgba(229, 107, 140, 0.14);
+    border: 1px solid #ffe0ea;
+    position: relative;
+    padding-right: 96px;
+  }
+  header::after {
+    content: "";
+    position: absolute;
+    width: 72px; height: 72px;
+    right: 18px; top: 16px;
+    background:
+      radial-gradient(circle at 50% 42%, #fff 0 8px, transparent 9px),
+      radial-gradient(circle at 50% 18%, #ffb3c9 0 14px, transparent 15px),
+      radial-gradient(circle at 78% 40%, #ff9eb8 0 14px, transparent 15px),
+      radial-gradient(circle at 68% 72%, #ffc2d4 0 14px, transparent 15px),
+      radial-gradient(circle at 32% 72%, #ff8eae 0 14px, transparent 15px),
+      radial-gradient(circle at 22% 40%, #ffd0e0 0 14px, transparent 15px);
+    opacity: 0.95;
+  }
+  header h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-size: 2.35rem;
+    line-height: 1.1;
+    margin: 8px 0 8px;
+    color: var(--rose-deep);
+    letter-spacing: -0.03em;
+    max-width: 16ch;
+  }
+  .kicker {
+    display: inline-block;
+    background: var(--blush);
+    color: var(--rose-deep);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-weight: 800;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+  header p { margin: 0; color: var(--muted); font-size: 1rem; max-width: 46ch; }
+  .root {
+    margin: 22px 0 8px;
+    background: linear-gradient(120deg, #ff8eae, #e56b8c 55%, #f3a0b8);
+    color: white;
+    border-radius: 22px;
+    padding: 18px 22px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    box-shadow: 0 10px 24px rgba(229, 107, 140, 0.25);
+  }
+  .flow, section.lane, .box {
+    background: var(--card);
+    border: 1px solid #ffe0ea;
+    border-radius: 24px;
+    padding: 18px 20px;
+    margin: 14px 0;
+    box-shadow: 0 10px 28px rgba(229, 107, 140, 0.1);
+  }
+  .flow strong { display: block; margin-bottom: 8px; color: var(--rose-deep); }
+  .steps { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .step {
+    background: var(--blush);
+    color: var(--rose-deep);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+  .arrow { color: #f0a0b6; font-weight: 800; }
+  section.lane { padding-bottom: 8px; }
+  .lane h2 {
+    font-size: 1.02rem;
+    margin: 0 0 4px;
+    background: linear-gradient(120deg, #ff8eae, #e56b8c);
+    color: white;
+    display: inline-block;
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-weight: 800;
+  }
+  .why { color: var(--muted); font-size: 0.95rem; margin: 12px 0 8px; }
+  h3 {
+    font-size: 0.92rem;
+    color: var(--rose-deep);
+    margin: 16px 0 6px;
+    font-weight: 800;
+  }
+  ul { margin: 0 0 14px; padding-left: 18px; }
+  li { margin: 0 0 6px; }
+  li::marker { color: #f0a0b6; }
+  a { color: var(--rose-deep); font-weight: 700; }
+  .box {
+    background: linear-gradient(180deg, #fff 0%, #fff5f8 100%);
+    border: 1.5px solid #f7b6c8;
+  }
+  .box h2 {
+    margin: 0 0 8px;
+    font-family: Fraunces, Georgia, serif;
+    font-size: 1.45rem;
+    color: var(--rose-deep);
+    background: none;
+    padding: 0;
+    border-radius: 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.92rem;
+    margin: 8px 0 18px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid #ffe0ea;
+  }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #ffe8ef; }
+  th { background: var(--blush); color: var(--rose-deep); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.03em; }
+  .note { font-size: 0.9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="pager">
+    <a class="on" href="index.html">Map</a>
+    <a href="notes.html">Notes</a>
+  </nav>
+  <header>
+    <span class="kicker">heat desk</span>
+    <h1>Tracking architecture</h1>
+    <p>Data center and waste-heat systems. One question: how much heat is actually there, at what temperature, and who is already using it.</p>
+  </header>
+
+  <div class="root">Data center & waste heat systems</div>
+
+  <div class="flow">
+    <strong>How a piece of information moves</strong>
+    <div class="steps">
+      <span class="step">Source</span><span class="arrow">→</span>
+      <span class="step">Tag a stream</span><span class="arrow">→</span>
+      <span class="step">Grade the evidence</span><span class="arrow">→</span>
+      <span class="step">Keep or drop</span><span class="arrow">→</span>
+      <span class="step">Digest / X</span>
+    </div>
+    <p class="note" style="margin:12px 0 0;">Grades: A operating or measured · B permitted or under construction with a power filing or named heat buyer · C paper, patent, or model · D press announcement only. Announced megawatts are grade D until a filing or a meter says otherwise.</p>
+  </div>
+
+  <section class="lane">
+    <h2>1 · Projects / deployment</h2>
+    <p class="why">Map what is announced, then separate it from what has power. Heat you might recover only exists on projects that get built.</p>
+    <h3>Record for each campus</h3>
+    <ul>
+      <li>Operator, location, grid region</li>
+      <li>Announced MW, contracted MW, under construction, live</li>
+      <li>Stage and date of last public change</li>
+      <li>Power source if known; cooling type if known; any mention of heat reuse</li>
+    </ul>
+    <h3>Where to look</h3>
+    <ul>
+      <li><a href="https://www.atlaspeakresearch.com/datacenters">Atlas Peak GAI tracker</a> — announced vs contracted vs under construction vs live</li>
+      <li><a href="https://morainecre.com/resources/research/us-data-centers">Moraine US map</a> — whether a public power record or permit exists</li>
+      <li><a href="https://dcblueprint.com/sell/pipeline">DC Blueprint pipeline</a> — stage counts across countries</li>
+      <li><a href="https://dcatlas.io/en/map">DC Atlas</a> — operating, under construction, announced pins</li>
+      <li><a href="https://neverjustabuilding.org/">Never Just a Building</a> — operating US hyperscale electricity and emissions</li>
+    </ul>
+  </section>
+
+  <section class="lane">
+    <h2>2 · Power and cooling systems</h2>
+    <p class="why">KPIs decide whether waste heat is usable. A nameplate gigawatt is not a heat stream at 60°C.</p>
+    <h3>Keep these definitions on one page</h3>
+    <ul>
+      <li>IT load vs facility load, and average MW vs nameplate MW</li>
+      <li>PUE (power) and WUE (water)</li>
+      <li>Energy reuse factor, ERF = reused heat / energy into the site (EU reporting)</li>
+      <li>Liquid-cooling supply and return temperature — the number DAC and district heat both need</li>
+      <li>Share of electricity that is cooling, not compute</li>
+    </ul>
+    <h3>Where to look</h3>
+    <ul>
+      <li><a href="https://eta.lbl.gov/publications/united-states-data-center-energy-2025">LBNL US Data Center Energy Usage Report, 2025 update</a></li>
+      <li><a href="https://www.iea.org/reports/energy-and-ai">IEA Energy and AI</a> and <a href="https://www.iea.org/news/data-centre-electricity-use-surged-in-2025-even-with-tightening-bottlenecks-driving-a-scramble-for-solutions">Key Questions on Energy and AI</a></li>
+      <li><a href="https://www.opencompute.org/wiki/Cooling_Environments/Heat_Reuse">OCP Heat Reuse</a> (the project is OCP, not OPC)</li>
+      <li>Cooling pilots already on the list: NYU zeolite thermal battery, Ferveret immersion cooling, vendor liquid-cooling notes in DCD</li>
+    </ul>
+  </section>
+
+  <section class="lane">
+    <h2>3 · Frontier research / technology</h2>
+    <p class="why">Papers, patents, and company R&D. Flag any paper or patent that names a company partner.</p>
+    <h3>Where to look</h3>
+    <ul>
+      <li>Google Patents, queries: data center waste heat + direct air capture; liquid cooling + heat recovery</li>
+      <li>Example already public: Microsoft <a href="https://eureka.patsnap.com/patent/US20250339807A1">US20250339807A1</a>, DAC beside a dry cooler on a liquid-cooled loop</li>
+      <li>Journals: Energy & Environmental Science, applied energy, arXiv preprints on DAC–data-center integration</li>
+      <li>Company sustainability reports and engineering blogs (Microsoft, Meta) when they describe a pilot, not a pledge</li>
+      <li>Carbon180 whitepaper for the policy frame around co-location and shared heat</li>
+    </ul>
+  </section>
+
+  <section class="lane">
+    <h2>4 · Waste heat recovery</h2>
+    <p class="why">What works today is mostly district heating in places that already have a heat network. DAC is the year-round alternative, and it is still early.</p>
+    <h3>Status and challenges to track</h3>
+    <ul>
+      <li>How much heat is actually reused (EU reporting has been on the order of a few percent)</li>
+      <li>Temperature gap: server heat is often too cool for a network or for DAC regeneration without a heat pump</li>
+      <li>Who pays for the pipe, and whether the offtaker is seasonal</li>
+      <li>Uptime: heat recovery must not become a cooling risk</li>
+    </ul>
+    <h3>Projects to learn from</h3>
+    <ul>
+      <li>Stockholm Exergi Open District Heating</li>
+      <li>Microsoft + Fortum, Espoo / Kirkkonummi</li>
+      <li>Meta, Odense, with Fjernvarme Fyn</li>
+      <li>atNorth + University of Southern Denmark, heat for a possible DAC pilot</li>
+      <li><a href="https://dcblueprint.com/insights/data-centre-waste-heat-reuse-europe">DC Blueprint, Europe heat-reuse rules and projects</a></li>
+      <li>OCP workstreams: designs, economics, policy; also desalination as a non-heating offtaker</li>
+    </ul>
+  </section>
+
+  <div class="box">
+    <h2>Cross-cutting layer — scale, climate, and rules</h2>
+    <p>Not a fifth technical stream. Stream 3 stays for devices, patents, and pilots. This layer is the literature and the law you cite when a campus story has to sit inside power demand, climate, and water. Three shelves. Always keep the date: both the gigawatt path and the statutes move.</p>
+
+    <h3>Investment and system reports</h3>
+    <ul>
+      <li><a href="https://www.goldmansachs.com/infographics/v4/ceros/2025-data-center-2-sandwich-1-1/index.html">Goldman Sachs Research data-center outlook</a> — public capacity and power pages. Dated write-ups also land via <a href="https://www.publicpower.org/periodical/article/us-power-capacity-data-centers-could-rise-92-gw-end-2027-goldman-sachs">Public Power</a>, <a href="https://www.reuters.com/business/goldman-sees-us-data-center-growth-intact-despite-opposition-2026-10-05/">Reuters</a>, and <a href="https://www.axios.com/2026/10/20/goldman-ai-energy-infrastructure-bottleneck">Axios</a>. Account: @GoldmanSachs. The full PDF is usually for clients.</li>
+      <li><a href="https://www.datacenterknowledge.com/energy-power-supply/data-center-power-demand-to-grow-24-annually-by-2030-mckinsey">McKinsey Global Energy Perspective</a> — power supply vs IT demand, interconnection, turbines, transformers</li>
+      <li><a href="https://www.iea.org/reports/energy-and-ai">IEA Energy and AI</a> — global electricity, free and citable</li>
+      <li><a href="https://eta.lbl.gov/publications/united-states-data-center-energy-2025">LBNL 2025 update</a> — bottom-up US electricity, free</li>
+      <li>Same role, when a free summary exists: BloombergNEF, Wood Mackenzie (grid interconnection queues), J.P. Morgan or Morgan Stanley infrastructure notes quoted by Reuters or the trade press</li>
+    </ul>
+
+    <h3>High-level research — power, climate, water</h3>
+    <p>These are the papers that set the public numbers. They are not a new cooling device. Read them so an X post can say what changed, and what did not.</p>
+    <ul>
+      <li><a href="https://www.science.org/doi/10.1126/science.aba3758">Masanet, Shehabi, Lei, Smith, Koomey, Science, 2020</a> — recalibrated global data-center electricity for the 2010s. The baseline the “AI will eat the grid” claims are arguing with.</li>
+      <li><a href="https://eta.lbl.gov/publications/united-states-data-center-energy-2025">Shehabi et al., LBNL, 2024 report and 2025 update</a> — US electricity, direct water, and indirect CO2. Start here for a current national figure. Commissioned under the Energy Act of 2020.</li>
+      <li><a href="https://doi.org/10.1088/1748-9326/abfba1">Siddik, Shehabi, Marston, Environmental Research Letters, 2021</a> — where US data-center carbon and water stress actually sit, watershed by watershed. Open copy: <a href="https://escholarship.org/uc/item/3xw3z2qp">eScholarship</a>.</li>
+      <li><a href="https://www.nature.com/articles/s41545-021-00101-w">Mytton, npj Clean Water, 2021</a> — short open paper on direct cooling water versus water used to generate the electricity. The distinction most headlines collapse.</li>
+      <li><a href="https://doi.org/10.1016/j.resconrec.2025.108310">Lei, Lu, Shehabi, Masanet, Resources, Conservation and Recycling, 2025</a> — water per workload can vary by orders of magnitude. No single recipe; server efficiency and the grid’s water factor dominate.</li>
+      <li><a href="https://carbon180.org/wp-content/uploads/2026/12/C180-Whitepaper-Data-Centers-Carbon-Removal.pdf">Carbon180, data centers and carbon removal</a> — the policy bridge from waste heat to CDR. Already on your desk.</li>
+    </ul>
+
+    <h3>Policy — power, climate, water, heat reuse</h3>
+    <p>Track the rule, the size threshold, and the date it bites. A PUE cap or a heat-reuse quota is what turns stream 4 from optional to required.</p>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/eli/dir/2023/1791/oj">EU Energy Efficiency Directive (EU) 2023/1791</a>, Article 12 — data centres at or above 500 kW IT must report energy, waste heat, water, and renewables. This is the parent law.</li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_del/2024/1364/oj">Delegated Regulation (EU) 2024/1364</a> — the KPIs and the annual filing (15 May). Public figures are aggregated, not site-level.</li>
+      <li><a href="https://e3p.jrc.ec.europa.eu/communities/data-centres-code-conduct">EU Code of Conduct for data centres</a> (JRC) — voluntary best practice that the reporting scheme grew out of. Useful for the metric definitions, not a mandate.</li>
+      <li>Germany, Energy Efficiency Act (EnEfG) — the strict national version: PUE limits and a heat-reuse share (10%, then 15%, then 20% by start-up date) for larger data centres. Amended and in force from 31 December 2026; the amendment lengthened the compliance window and softened the heat duty. Read the consolidated text, not a 2023 summary. Administered via <a href="https://www.bafa.de/DE/Energie/Energieeffizienz/Energieeffizienzgesetz/energieeffizienzgesetz_node.html">BAFA</a>.</li>
+      <li><a href="https://www.cru.ie/publications/27881/">Ireland, CRU/2025236</a> (12 December 2025) — new data centres must bring dispatchable generation or storage matched to their import, and cover most annual demand with new Irish renewables. Greater Dublin is treated as fully constrained.</li>
+      <li><a href="https://zoek.officielebekendmakingen.nl/stb-2023-492.html">Netherlands, Staatsblad 2023, 492</a> — hyperscale sites (more than 10 hectares and 70 MW or more) may be planned only in two municipalities. A planning rule, in force 1 January 2024, not an energy-efficiency law.</li>
+      <li><a href="https://www.energy.gov/gdo/electricity-demand-growth-resource-hub">US DOE electricity-demand hub</a> and the <a href="https://www.energy.gov/articles/doe-releases-new-report-evaluating-increase-electricity-demand-data-centers">December 2024 LBNL release</a> — federal posture is supply, grid, and onsite power, not a heat-reuse mandate. Watch state large-load tariffs (minimum bills, collateral, who pays for the new line) as a separate list: they decide which announced megawatts in stream 1 can actually connect.</li>
+    </ul>
+  </div>
+
+  <h3>What to keep</h3>
+  <table>
+    <thead><tr><th>Keep</th><th>Drop</th></tr></thead>
+    <tbody>
+      <tr><td>A temperature, a measured or contracted MW, a named heat buyer, a new offtaker type (DAC, water, desalination), a public climate or water number, a statute or tariff that changes who can connect or who must reuse heat</td><td>Another “AI needs power” headline with no new figure, vendor pages without a temperature or a site, the same announcement rewritten, a 2023 summary of a law that has since been amended</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Cadence</h3>
+  <table>
+    <thead><tr><th>When</th><th>What</th></tr></thead>
+    <tbody>
+      <tr><td>Weekly</td><td>Stream 1 status changes, plus one macro number only if it moved</td></tr>
+      <tr><td>Monthly</td><td>System papers, patents, OCP calls, and any change to a PUE cap, heat-reuse quota, reporting duty, or large-load tariff</td></tr>
+      <tr><td>Newsletter</td><td>Only items that pass the filter. If nothing does, one line that says so</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Your own technical evaluation stays with you. This system feeds the broad view and the X explanations.</p>
+</div>
+</body>
+</html>
