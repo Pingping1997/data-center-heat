@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water iceberg figure</title>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Batang:wght@700&family=Yuji+Boku&display=swap" rel="stylesheet">
+<!-- Iceberg areas are to scale: the part above water is 66 units, the part below is 800. Export at 1080 x 1350. -->
+<style>
+  body { margin: 0; background: #fff7f5; }
+  svg { display: block; width: 100%; max-width: 1080px; height: auto; margin: 0 auto; }
+  .line { fill: none; stroke: #b52f5b; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: url(#pencil); }
+  .dry { fill: none; stroke-linecap: round; filter: url(#dry); }
+  .wash { filter: url(#wash); }
+  text { fill: #4d2233; font: 700 38px Gaegu, "Comic Sans MS", cursive; }
+  .head { font: 400 67px "Yuji Boku", Georgia, serif; fill: #b52f5b; letter-spacing: -2px; }
+  .big { font: 700 66px "Gowun Batang", Georgia, serif; fill: #b52f5b; letter-spacing: -2px; }
+  .mid { text-anchor: middle; }
+  .small { font-size: 29px; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1080 1350" role="img" aria-label="A sleepy data center sits on the tip of an iceberg with a small cup, saying: I only had a sip. Above water: 66 billion liters for cooling on site. Below water: about 800 billion liters to make its electricity, 12 times as much. United States, 2023, Lawrence Berkeley National Laboratory estimate.">
+  <defs><filter id="pencil" filterUnits="userSpaceOnUse" x="-250" y="-250" width="1700" height="1900">
+    <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/>
+    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="dry" filterUnits="userSpaceOnUse" x="-100" y="-100" width="1300" height="1600">
+    <feTurbulence type="fractalNoise" baseFrequency=".007 .16" numOctaves="3" seed="8" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 5 0 0 -1.45" result="streak"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feComposite in="d" in2="streak" operator="in"/>
+  </filter>
+  <filter id="wash" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="11" result="n"/>
+    <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 1.7 0 0 .02" result="pool"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feComposite in="d" in2="pool" operator="in"/>
+  </filter></defs>
+  <rect width="1080" height="1350" fill="#fff7f5"/>
+  <path class="wash" fill="#f9b9ca" d="M-60 520H1140V1420H-60z"/>
+  <g class="dry" stroke="#f59ab3" stroke-width="40"><path d="M820 660C920 640 1000 668 1100 650M-20 660C40 646 90 664 140 650"/></g>
+  <text class="head mid" x="540" y="92">Most of a data center’s water</text>
+  <text class="head mid" x="540" y="172">is hiding in the plug</text>
+
+  <path fill="#fffdfc" d="M365.0 520.0L715.0 520.0L880.0 610.0L1000.0 770.0L945.0 960.0L800.0 1090.0L640.0 1175.0L480.0 1190.0L300.0 1110.0L130.0 980.0L75.0 790.0L180.0 620.0z"/>
+  <path class="wash" fill="#fddbe3" d="M715 520L880 610L1000 770L945 960L800 1090L640 1175L760 1000L850 790L770 640z"/>
+  <path fill="#fff" d="M365.0 520.0L392.0 448.5L440.0 434.8L462.0 382.5L655.0 382.5L676.0 437.5L705.0 471.9L715.0 520.0z"/>
+  <path class="wash" fill="#fddbe3" d="M655 383L676 438L705 472L715 520H640L622 451z"/>
+  <path class="line" d="M365.0 520.0L715.0 520.0L880.0 610.0L1000.0 770.0L945.0 960.0L800.0 1090.0L640.0 1175.0L480.0 1190.0L300.0 1110.0L130.0 980.0L75.0 790.0L180.0 620.0z"/><path class="line" d="M365.0 520.0L392.0 448.5L440.0 434.8L462.0 382.5L655.0 382.5L676.0 437.5L705.0 471.9L715.0 520.0z"/>
+  <path class="line" stroke-width="7" d="M0 520C60 506 110 534 170 520S300 508 365 520M715 520C780 506 830 534 890 520S1020 508 1080 520"/>
+
+  <!-- data center -->
+  <g transform="translate(480 245)">
+    <path fill="#fff" d="M0 0h158v138H0z"/>
+    <path class="wash" fill="#f8acc0" d="M0 0h158v30H0zM122 30h36v108h-36z"/>
+    <ellipse class="wash" cx="24" cy="98" rx="13" ry="8" fill="#f8acc0"/><ellipse class="wash" cx="108" cy="98" rx="13" ry="8" fill="#f8acc0"/>
+    <path class="line" d="M0 0h158v138H0zM0 30h158M16 0v-17h38v17M70 0v-25h46v25M16 50h62M96 50v1M32 82q10 10 20 0M80 82q10 10 20 0M58 100q8 8 16 0"/>
+    <!-- arm, tiny cup, straw -->
+    <path class="line" d="M0 108q-20 12-34 2"/>
+    <path fill="#ffd2b8" d="M-66 84h34l-5 36h-24z"/>
+    <path class="line" d="M-66 84h34l-5 36h-24zM-47 84l9-30l16-5"/>
+  </g>
+
+  <!-- the plug: one cable from the data center down to the power plant -->
+  <path class="line" stroke-width="8" d="M638 345C690 341 664 460 690 506S800 600 838 700S850 850 800 900S742 940 742 972"/>
+  <path class="wash" fill="#ec7396" d="M720 972h44v34h-44z"/>
+  <path class="line" d="M720 972h44v34h-44zM731 1006v16M753 1006v16"/>
+
+  <!-- speech -->
+  <path fill="#fff" d="M716 236C790 214 960 214 1014 240C1040 270 1036 318 1006 336C930 352 810 352 752 338L690 362L716 318C700 290 700 256 716 236z"/>
+  <path class="line" d="M716 236C790 214 960 214 1014 240C1040 270 1036 318 1006 336C930 352 810 352 752 338L690 362L716 318C700 290 700 256 716 236z"/>
+  <text class="mid" x="872" y="298" style="font-size:40px">I only had a sip!</text>
+
+  <text x="52" y="372" class="big">66 billion</text>
+  <text x="54" y="418">liters a year for</text>
+  <text x="54" y="458">cooling on site</text>
+
+  <text class="mid big" x="500" y="690" style="font-size:96px">~800 billion</text>
+  <text class="mid" x="500" y="748" style="font-size:46px">liters a year for electricity</text>
+  <path class="dry" stroke="#ffd2b8" stroke-width="62" d="M350 830C430 812 570 838 650 818"/>
+  <text class="mid" x="500" y="840" style="font-size:54px">12× as much</text>
+
+  <!-- power plant -->
+  <g class="dry" stroke="#f8acc0" stroke-width="30"><path d="M366 950C350 908 290 930 244 902M480 950C476 900 560 920 610 892"/></g>
+  <path class="wash" fill="#ec7396" d="M312 1086c20-40 24-90 16-132h76c-8 42-4 92 16 132zM426 1086c20-40 24-90 16-132h76c-8 42-4 92 16 132z"/>
+  <path class="wash" fill="#ffd2b8" d="M552 1030h212v56H552z"/>
+  <path class="line" d="M312 1086c20-40 24-90 16-132h76c-8 42-4 92 16 132zM426 1086c20-40 24-90 16-132h76c-8 42-4 92 16 132zM552 1030h212v56H552zM576 1054h30M626 1054h30M676 1054h30M290 1088H786"/>
+  <text class="mid small" x="540" y="1130">power plant</text>
+
+  <!-- a surprised fish -->
+  <g transform="translate(150 1130)"><path class="wash" fill="#ffd2b8" d="M-50 0C-30-36 30-36 50 0C30 36-30 36-50 0zM44 0l36-26v52z"/><path class="line" d="M-50 0C-30-36 30-36 50 0C30 36-30 36-50 0zM48 0l32-26v52zM-22-8v1M-46 6q8 4 6 10"/><text x="-64" y="-46" style="font-size:44px">!?</text></g>
+
+  <text class="small" x="52" y="1256">US data centers, 2023 · iceberg areas to scale · Grade C, model</text>
+  <text class="small" x="52" y="1291">Source: Berkeley Lab (LBNL), 2024 report. The hidden part counts evaporation</text>
+  <text class="small" x="52" y="1326">from hydropower reservoirs, which is debated.</text>
+  <text class="small" x="1032" y="1326" text-anchor="end" style="fill:#9c2049;font-size:33px">Heat &amp; Capture</text>
+</svg>
+</body>
+</html>
